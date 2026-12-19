@@ -16,5 +16,6 @@ jobs:
           tag="${GITHUB_REF_NAME#incoming/}"
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           grep -qx "trusted comment: Zane ${tag#v}" Zane-Setup.exe.minisig
-          gh release create "$tag" Zane-Setup.exe Zane-Setup.exe.minisig --target main --title "Zane ${tag#v}" --notes-file notes.md --latest
+          # From 0.1.3 the same file comes twice: Setup for people, Update for copies that update themselves.
+          gh release create "$tag" Zane-*.exe Zane-*.exe.minisig --target main --title "Zane ${tag#v}" --notes-file notes.md --latest
           git push -q origin --delete "$GITHUB_REF_NAME"
