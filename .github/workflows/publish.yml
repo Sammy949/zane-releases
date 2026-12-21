@@ -15,9 +15,11 @@ jobs:
       - run: |
           tag="${GITHUB_REF_NAME#incoming/}"
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          grep -qx "trusted comment: Zane ${tag#v}" Zane-Setup.exe.minisig
+          # A release for one system ("carried") keeps the Windows files of an earlier version, still signed as that
+          # version, so Windows copies don't update for nothing. Otherwise they must be this version's.
+          if [ -f carried ]; then grep -q "^trusted comment: Zane [0-9]" Zane-Setup.exe.minisig; else grep -qx "trusted comment: Zane ${tag#v}" Zane-Setup.exe.minisig; fi
           # From 0.1.3 the same file comes twice: Setup for people, Update for copies that update themselves.
-          # From 0.1.5 Linux comes too: Zane.deb, Zane.rpm and Zane.AppImage, when they're there.
-          shopt -s nullglob; linux=(Zane.deb Zane.rpm Zane.AppImage)
-          gh release create "$tag" Zane-*.exe Zane-*.exe.minisig "${linux[@]}" --target main --title "Zane ${tag#v}" --notes-file notes.md --latest
+          # From 0.1.5 Linux comes too: Zane.deb, Zane.rpm and Zane.AppImage. From 0.1.7 the Mac: Zane.dmg.
+          shopt -s nullglob; linux=(Zane.deb Zane.rpm Zane.AppImage) mac=(Zane.dmg)
+          gh release create "$tag" Zane-*.exe Zane-*.exe.minisig "${linux[@]}" "${mac[@]}" --target main --title "Zane ${tag#v}" --notes-file notes.md --latest
           git push -q origin --delete "$GITHUB_REF_NAME"
