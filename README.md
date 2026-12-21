@@ -14,10 +14,20 @@ The installer shows you how Zane works, and lets you try the pen before you inst
 
 Zane isn't code-signed yet, so Windows may warn you the first time. Choose **More info**, then **Run anyway**. It installs just for you and never needs an administrator.
 
+### Linux
+
+For GNOME on Wayland, the default on Ubuntu and Fedora. Zane gives itself the shortcut the first time it opens.
+
+- **Ubuntu, Debian, Pop!_OS:** [Zane.deb](https://github.com/Sammy949/zane-releases/releases/latest/download/Zane.deb), then `sudo apt install ./Zane.deb`
+- **Fedora:** [Zane.rpm](https://github.com/Sammy949/zane-releases/releases/latest/download/Zane.rpm), then `sudo dnf install ./Zane.rpm`
+- **Anything else:** [Zane.AppImage](https://github.com/Sammy949/zane-releases/releases/latest/download/Zane.AppImage), then `chmod +x Zane.AppImage` and open it
+
+Open Zane once from your apps, allow it to see the screen when asked, and `Ctrl+Alt+Space` works from then on. On other desktops, add a keyboard shortcut yourself that runs `zane --pressed`. Linux copies don't update themselves yet: a new version is a new download.
+
 ## Good to know
 
 - **Your sketches stay on your computer**, in a folder called `Zane` inside your user folder. A sketch made on your screen keeps a picture of that screen with it. You can turn that off in settings.
-- **Updates come by themselves.** Once a day Zane asks GitHub whether there's a newer version. Nothing about you or your sketches is sent. You can turn that off in settings too.
-- **To remove it:** Windows settings, Apps, Zane. Your sketches stay.
+- **Updates come by themselves** on Windows. Once a day Zane asks GitHub whether there's a newer version. Nothing about you or your sketches is sent. You can turn that off in settings too.
+- **To remove it:** Windows settings, Apps, Zane. On Linux, your app store, or `sudo apt remove zane` / `sudo dnf remove zane`. Your sketches stay.
 
 This repository only holds the releases. Something wrong, or missing? [Open an issue](https://github.com/Sammy949/zane-releases/issues).
